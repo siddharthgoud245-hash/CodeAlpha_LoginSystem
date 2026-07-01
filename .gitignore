@@ -1,0 +1,14 @@
+# Compiled binaries
+*.exe
+*.o
+*.obj
+
+# Local file databases and logs
+*.dat
+*.log
+test_out.txt
+
+# IDE files
+.vscode/
+.idea/
+.vs/
