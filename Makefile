@@ -1,17 +1,10 @@
 CXX = g++
-CXXFLAGS = -std=c++17 -Wall -Wextra -Isrc
+CXXFLAGS = -std=c++17 -Wall -Wextra
 
-SRCS = src/User.cpp src/Session.cpp src/AuthSystem.cpp src/Logger.cpp
-MAIN = src/main.cpp
-TEST = tests/test_auth.cpp
+all: loginsystem
 
-all: auth_system
-
-auth_system:
-	$(CXX) $(CXXFLAGS) $(SRCS) $(MAIN) -o auth_system.exe
-
-test:
-	$(CXX) $(CXXFLAGS) $(SRCS) $(TEST) -o test_auth.exe
+loginsystem:
+	$(CXX) $(CXXFLAGS) loginsystem.cpp -o loginsystem.exe
 
 clean:
-	@del /Q auth_system.exe test_auth.exe *.log *.dat 2>nul || rm -f auth_system.exe test_auth.exe *.log *.dat
+	@del /Q loginsystem.exe *.log *.dat 2>nul || rm -f loginsystem.exe *.log *.dat

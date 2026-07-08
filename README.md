@@ -1,77 +1,63 @@
-# Task 2 - Login and Registration System in C++
+# Login and Registration System in C++
 
-A production-ready, secure CLI Login and Registration system developed in C++17. It features salted SHA-256 password hashing, validation criteria, session expiration control, forgot-password helper token flows, flat-file database persistence, and structured logging.
+An optimized, single-file CLI Login and Registration system developed in C++17. It features salted SHA-256 password hashing, validation criteria, session expiration control, forgot-password helper token flows, flat-file database persistence, and structured logging.
 
 ---
 
-## Folder Structure
+## File Structure
 
 ```
-Task-2-Login-Registration-System/
-├── src/
-│   ├── main.cpp          # Main interactive CLI client portal
-│   ├── Config.h          # Security rules and database configurations
-│   ├── Exceptions.h      # Custom authentication exceptions hierarchy
-│   ├── Logger.h          # Logging configuration declaration
-│   ├── Logger.cpp        # Log writer class implementation
-│   ├── User.h            # User model and SHA-256 hash declaration
-│   ├── User.cpp          # User operations and serialization
-│   ├── Session.h         # Session model and duration limits declaration
-│   ├── Session.cpp       # Session serialization and hex token generator
-│   ├── AuthSystem.h      # AuthSystem coordinator engine declaration
-│   └── AuthSystem.cpp    # DB file loading, duplicate detection, and resets
-├── tests/
-│   └── test_auth.cpp     # Unit test suite verifying registration & login flows
-├── Makefile              # Portable build file for project compilation
-└── README.md             # This documentation file
+CodeAlpha_LoginSystem/
+├── loginsystem.cpp    # Main single-file interactive login system portal
+├── Makefile           # Portable build file for project compilation
+└── README.md          # Project documentation
 ```
 
 ---
 
 ## Dependencies
 
-- **Compiler**: `g++` supporting C++17 (e.g. MinGW-w64 on Windows).
-- **Make**: `mingw32-make` or standard `make`.
-- **Runtimes**: C++ standard libraries (`iostream`, `fstream`, `sstream`, `chrono`, `random`, `algorithm`, `vector`, `iomanip`, `mutex`, `regex`).
+- **Compiler**: `g++` supporting C++17 (e.g. MinGW-w64 on Windows or GCC on Linux/macOS).
+- **Runtimes**: C++ standard libraries (`iostream`, `fstream`, `sstream`, `string`, `vector`, `exception`, `chrono`, `iomanip`, `random`, `algorithm`, `regex`, `limits`, `cstdlib`, `cctype`, `cstdint`).
 
 ---
 
 ## Installation & Build Instructions
 
 1. **Verify Developer Tools**:
-   Ensure `g++` and `make` (or `mingw32-make`) are available in PATH.
+   Ensure `g++` is available in your PATH:
    ```powershell
    g++ --version
-   mingw32-make --version
    ```
 
-2. **Build the Main Application**:
-   Compile the source files to produce the `auth_system.exe` binary:
-   ```powershell
-   mingw32-make
-   ```
-
-3. **Build the Unit Tests**:
-   Compile the test harness to produce the `test_auth.exe` binary:
-   ```powershell
-   mingw32-make test
-   ```
+2. **Build the Application**:
+   - **Using Make**:
+     ```powershell
+     mingw32-make
+     ```
+   - **Direct Compilation (Windows)**:
+     ```powershell
+     g++ -std=c++17 -Wall -Wextra loginsystem.cpp -o loginsystem.exe
+     ```
+   - **Direct Compilation (Linux/macOS)**:
+     ```bash
+     g++ -std=c++17 -Wall -Wextra loginsystem.cpp -o loginsystem
+     ```
 
 ---
 
 ## Execution Instructions
 
-1. **Run the Portal Entrance**:
-   Launch the secure entrance application:
-   ```powershell
-   .\auth_system.exe
-   ```
-
-2. **Run the Test Suite**:
-   Run the unit assertions:
-   ```powershell
-   .\test_auth.exe
-   ```
+1. **Run the Portal**:
+   Launch the command line interactive portal:
+   - **Windows**:
+     ```powershell
+     .\loginsystem.exe
+     ```
+   - **Linux/macOS**:
+     ```bash
+     ./loginsystem
+     ```
 
 ---
 
