@@ -308,10 +308,10 @@ std::string User::sha256(const std::string& str) {
     for (size_t chunk = 0; chunk < msg.size() / 64; ++chunk) {
         uint32_t W[64];
         for (int t = 0; t < 16; ++t) {
-            W[t] = (msg[chunk * 64 + t * 4] << 24) |
-                   (msg[chunk * 64 + t * 4 + 1] << 16) |
-                   (msg[chunk * 64 + t * 4 + 2] << 8) |
-                   (msg[chunk * 64 + t * 4 + 3]);
+            W[t] = (static_cast<uint32_t>(msg[chunk * 64 + t * 4]) << 24) |
+                   (static_cast<uint32_t>(msg[chunk * 64 + t * 4 + 1]) << 16) |
+                   (static_cast<uint32_t>(msg[chunk * 64 + t * 4 + 2]) << 8) |
+                   (static_cast<uint32_t>(msg[chunk * 64 + t * 4 + 3]));
         }
         for (int t = 16; t < 64; ++t) {
             W[t] = sig1(W[t - 2]) + W[t - 7] + sig0(W[t - 15]) + W[t - 16];
@@ -512,9 +512,13 @@ void AuthSystem::loadSessions() {
     std::string line;
     while (std::getline(file, line)) {
         if (line.empty()) continue;
-        Session s;
-        s.deserialize(line);
-        sessions.push_back(s);
+        try {
+            Session s;
+            s.deserialize(line);
+            sessions.push_back(s);
+        } catch (const std::exception& e) {
+            Logger::getInstance().error("Failed to deserialize session record (corrupted line skipped): " + std::string(e.what()));
+        }
     }
     file.close();
 }
